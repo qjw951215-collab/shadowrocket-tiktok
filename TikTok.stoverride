@@ -1,0 +1,15 @@
+name: TikTok 分流
+desc: 新建 TikTok 手动策略组，已有同名组请使用本地生成器
+proxy-groups:
+  - name: TikTok
+    type: select
+    include-all: true
+rule-providers:
+  qjw-tiktok-domains:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/qjw951215-collab/shadowrocket-tiktok/main/TikTok.list
+    interval: 86400
+rules:
+  - RULE-SET,qjw-tiktok-domains,TikTok

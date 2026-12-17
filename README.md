@@ -1,4 +1,26 @@
-# TikTok 固定出口
+# TikTok 分流 · Stash 与 Shadowrocket
+
+## Stash 用户
+
+**[下载离线生成器](https://raw.githubusercontent.com/qjw951215-collab/shadowrocket-tiktok/main/Stash.html)**（若浏览器显示源码，请将链接另存为 Stash.html，再用电脑浏览器打开）。
+
+1. 选择从 Stash 导出的完整 YAML 配置。请使用包含已启用覆写所加策略组的配置。文件仅在本机解析，不要把配置、订阅地址或密码发到 GitHub。
+2. 工具优先复用名称为 TikTok 的策略组，忽略大小写，也识别 🎵 TikTok 等名称。多个候选且没有精确命中时，请选择一个。未找到时创建 TikTok 手动组，通过 include-all 引入节点，建议使用 Stash 5.1 或更新版本。
+3. 下载 TikTok.stoverride，在 Stash 的覆写中从文件导入并启用。使用规则模式，打开对应策略组选择节点。生成器不会更改已有组的类型或成员。
+4. 规则集每 86400 秒从本仓库更新。换订阅、组名变化或其他覆写改变分组后，请重新生成，替换旧文件。
+
+[Stash 的覆写合并规则](https://stash.wiki/configuration/override) 只能对数组进行前插、追加或替换。自动检查发生在生成时，静态链接无法读取设备上的策略组。
+
+### 已确认没有 TikTok 组时可直接订阅
+
+仅在确认没有同名组和同名节点时使用以下链接。它会直接添加一个 TikTok 组，**不要和生成器的输出同时启用**。
+
+```text
+https://raw.githubusercontent.com/qjw951215-collab/shadowrocket-tiktok/main/TikTok.stoverride
+```
+
+## Shadowrocket 固定出口
+
 
 在 Shadowrocket「配置 → 模块」右上角点 ＋，只添加这一条链接。
 
