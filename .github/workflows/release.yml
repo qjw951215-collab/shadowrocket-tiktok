@@ -1,0 +1,20 @@
+name: Publish Stash tools
+on:
+  push:
+    tags: ['stash-v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify bundled iOS script
+        run: |
+          python3 ios/build.py
+          git diff --exit-code ios/TikTok.scriptable
+      - name: Publish downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Stash · iOS 与电脑版 $GITHUB_REF_NAME" --notes 'iPhone 和 iPad 请安装 Scriptable，下载 TikTok.scriptable 并用 Scriptable 打开。电脑下载 Stash.html。仅确认没有 TikTok 组时可直接使用 TikTok.stoverride。已做模拟测试，尚未在 iOS 真机验证。' ios/TikTok.scriptable Stash.html TikTok.stoverride
