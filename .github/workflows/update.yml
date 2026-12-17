@@ -18,7 +18,7 @@ jobs:
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add TikTok.list TikTok.conf TikTok.sgmodule
+          git add TikTok.list TikTok.conf TikTok.sgmodule TikTok.srmodule
           if git diff --cached --quiet; then
             if [ "$(git log -1 --format=%ct)" -gt "$(date -d '40 days ago' +%s)" ]; then exit 0; fi
             git commit --allow-empty -m '定期确认 TikTok 规则仍与上游一致'
