@@ -40,7 +40,11 @@ if __name__ == "__main__":
     target.write_text("".join(rule + "\n" for rule in rules))
     body = "[Rule]\n" + "".join(rule + ",PROXY\n" for rule in rules)
     Path("TikTok.sgmodule").write_text(
-        "#!name=TikTok 分流\n#!desc=TikTok 相关域名使用当前代理，其他流量沿用原配置。\n" + body)
+        "#!name=TikTok 分流\n"
+        "#!desc=可单独指定 TikTok 节点，其他流量沿用原配置。\n"
+        "#!arguments=TikTok节点:PROXY\n"
+        "#!arguments-desc=TikTok节点：填写完整节点名或已有代理分组名，默认 PROXY 跟随首页。\n"
+        "[Rule]\n" + "".join(rule + ",{{{TikTok节点}}}\n" for rule in rules))
     Path("TikTok.conf").write_text(
         "#!name=TikTok 独立配置\n" + body + "FINAL,DIRECT\n")
     print(len(rules), "rules")

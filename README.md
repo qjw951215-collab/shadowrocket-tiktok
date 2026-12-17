@@ -6,6 +6,8 @@
 
 在 Shadowrocket 的「配置 → 模块」中添加并启用 [TikTok 分流](https://raw.githubusercontent.com/qjw951215-collab/shadowrocket-tiktok/main/TikTok.sgmodule)。模块随仓库每日检查更新，手机端需刷新模块或开启模块自动更新。
 
+在「配置 → 模块 → TikTok 分流 → 编辑参数」中，将「TikTok节点」改成完整节点名称或已有代理分组名并保存。默认 PROXY 跟随首页。节点重名或含英文逗号时建议使用名称唯一且不含逗号的代理分组。更换节点后重新连接并检查连接记录。
+
 ## 保留现有分流
 
 备份当前配置，在本地副本的 [Rule] 开头加入下面这行，放在其他直连、拒绝、GEOIP 和 FINAL 之前。链接需要在公开仓库发布后才能用。
