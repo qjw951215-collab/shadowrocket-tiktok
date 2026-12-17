@@ -1,0 +1,25 @@
+# Shadowrocket 的 TikTok 分流规则
+
+先更新节点订阅，手动选定一个能访问 TikTok 的节点。首页「全局路由」选择「配置」。以下两种方式选一种即可。
+
+## 保留现有分流
+
+备份当前配置，在本地副本的 [Rule] 开头加入下面这行，放在其他直连、拒绝、GEOIP 和 FINAL 之前。链接需要在公开仓库发布后才能用。
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/qjw951215-collab/shadowrocket-tiktok/main/TikTok.list,PROXY
+```
+
+保存并启用副本，更新远程规则集。若订阅会覆盖配置，请保留独立副本。也可直接复制 TikTok.conf 中以 DOMAIN 开头的全部行到原配置的 [Rule] 开头，保留原来的 FINAL。
+
+## 独立使用
+
+下载 TikTok.conf，在 Shadowrocket「配置」中从本地文件导入并启用。该文件内嵌规则，未命中的流量全部直连，原配置的代理、广告过滤和 DNS 设置不会沿用。切回原配置即可恢复。
+
+## 验证
+
+重新连接后彻底退出再打开 TikTok，测试首页、连续播放和直播。在连接记录中查看 tiktok.com、tiktokv.com 或 tiktokcdn.com 的子域名是否走所选节点。若全局代理也无法播放，先检查节点出口地区、IP 限制和账号状态。若只有分流模式失败，检查规则顺序及连接记录中漏掉的域名。
+
+PROXY 使用当前代理，无需固定节点名。规则无法转换不受支持的订阅协议，也无法保证每个出口都能使用 TikTok。无需安装证书或上传订阅链接。
+
+域名取自 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data/tiktok)，按 MIT 许可转换。已省略由上级域名覆盖的 analytics.tiktok.com 单独条目。
