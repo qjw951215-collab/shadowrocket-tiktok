@@ -38,6 +38,9 @@ if __name__ == "__main__":
     if len(rules) < 0.8 * len(target.read_text().splitlines()):
         raise ValueError("Unexpected drop in rule count")
     target.write_text("".join(rule + "\n" for rule in rules))
-    Path("TikTok.conf").write_text("[Rule]\n" + "".join(
-        rule + ",PROXY\n" for rule in rules) + "FINAL,DIRECT\n")
+    body = "[Rule]\n" + "".join(rule + ",PROXY\n" for rule in rules)
+    Path("TikTok.sgmodule").write_text(
+        "#!name=TikTok 分流\n#!desc=TikTok 相关域名使用当前代理，其他流量沿用原配置。\n" + body)
+    Path("TikTok.conf").write_text(
+        "#!name=TikTok 独立配置\n" + body + "FINAL,DIRECT\n")
     print(len(rules), "rules")
