@@ -39,12 +39,25 @@ if __name__ == "__main__":
         raise ValueError("Unexpected drop in rule count")
     target.write_text("".join(rule + "\n" for rule in rules))
     body = "[Rule]\n" + "".join(rule + ",PROXY\n" for rule in rules)
+    # International ByteDance endpoints shared with other apps. Keep Stash unchanged.
+    extra = """byteoversea.com
+byteoversea.net
+ibytedtos.com
+ibyteimg.com
+byteintlapi.com
+bytegecko-i18n.com
+isnssdk.com
+ipstatp.com
+sgpstatp.com"""
+    module_rules = generate("\n".join(
+        ("full:" if r.startswith("DOMAIN,") else "") + r.split(",")[1]
+        for r in rules) + "\n" + extra)
     module = (
         "#!name=TikTok 固定出口\n"
-        "#!desc=请编辑参数，填写本机节点或手动策略组名称。默认跟随首页。\n"
+        "#!desc=含海外接口与图片分流。固定出口默认 PROXY，跟随首页。\n"
         "#!arguments=固定出口:PROXY\n"
         "#!arguments-desc=固定出口：填写完整节点名或已有代理分组名，默认 PROXY 跟随首页。\n\n"
-        "[Rule]\n" + "".join(rule + ",{{{固定出口}}}\n" for rule in rules))
+        "[Rule]\n" + "".join(rule + ",{{{固定出口}}}\n" for rule in module_rules))
     for filename in ("TikTok.srmodule", "TikTok.sgmodule"):
         Path(filename).write_text(module)
     Path("TikTok.conf").write_text(

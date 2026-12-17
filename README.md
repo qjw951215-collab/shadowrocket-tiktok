@@ -46,6 +46,12 @@ https://raw.githubusercontent.com/qjw951215-collab/shadowrocket-tiktok/main/TikT
 2. 点「TikTok 固定出口」这一行 → 编辑参数 → 固定出口。把 PROXY 替换成本机的唯一节点全名（含旗帜、空格），或已选定单一节点的手动策略组名。不要填写订阅链接。参数是文本框，默认 PROXY 跟随首页。
 3. 保存并启用模块，重新连接。手机端可用「更新模块」拉取新版。旧版 sgmodule 继续维护，无需同时安装。
 
+### 全局代理可用，但配置模式失败
+
+更新模块后，首页选用全局测试成功的同一节点，将「固定出口」临时设为 PROXY。将模块移到国内直连和去广告模块之前，切回配置模式并重连。若仍失败，查看连接记录中的域名、匹配规则和实际策略。分享记录时请遮住 IP、账号和订阅地址。
+
+Shadowrocket 模块额外覆盖字节海外接口和图片域名，参考 [v2fly](https://github.com/v2fly/domain-list-community/blob/master/data/bytedance) 与 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Surge/TikTok/TikTok.list)。其他应用访问这些共享域名时也会使用指定出口。
+
 ## 验证
 
 重新连接后彻底退出再打开 TikTok，测试首页、连续播放和直播。在连接记录中查看 tiktok.com、tiktokv.com 或 tiktokcdn.com 的子域名是否走所选节点。若全局代理也无法播放，先检查节点出口地区、IP 限制和账号状态。若只有分流模式失败，检查规则顺序及连接记录中漏掉的域名。

@@ -1,5 +1,5 @@
 #!name=TikTok 固定出口
-#!desc=请编辑参数，填写本机节点或手动策略组名称。默认跟随首页。
+#!desc=含海外接口与图片分流。固定出口默认 PROXY，跟随首页。
 #!arguments=固定出口:PROXY
 #!arguments-desc=固定出口：填写完整节点名或已有代理分组名，默认 PROXY 跟随首页。
 
@@ -38,8 +38,16 @@ DOMAIN-SUFFIX,tiktokcdn.com.edgesuite.net,{{{固定出口}}}
 DOMAIN-SUFFIX,tiktokv.com.edgekey.net,{{{固定出口}}}
 DOMAIN-SUFFIX,tiktokv.com.edgesuite.net,{{{固定出口}}}
 DOMAIN,p16-tiktokcdn-com.akamaized.net,{{{固定出口}}}
-DOMAIN,p16-tiktok-dm-sticker-sign-sg.ibyteimg.com,{{{固定出口}}}
 DOMAIN,roovza-launches.appsflyersdk.com,{{{固定出口}}}
 DOMAIN,roovza.inapps.appsflyersdk.com,{{{固定出口}}}
 DOMAIN,roovza.launches.appsflyersdk.com,{{{固定出口}}}
 DOMAIN,roovza.skadsdk.appsflyersdk.com,{{{固定出口}}}
+DOMAIN-SUFFIX,byteoversea.com,{{{固定出口}}}
+DOMAIN-SUFFIX,byteoversea.net,{{{固定出口}}}
+DOMAIN-SUFFIX,ibytedtos.com,{{{固定出口}}}
+DOMAIN-SUFFIX,ibyteimg.com,{{{固定出口}}}
+DOMAIN-SUFFIX,byteintlapi.com,{{{固定出口}}}
+DOMAIN-SUFFIX,bytegecko-i18n.com,{{{固定出口}}}
+DOMAIN-SUFFIX,isnssdk.com,{{{固定出口}}}
+DOMAIN-SUFFIX,ipstatp.com,{{{固定出口}}}
+DOMAIN-SUFFIX,sgpstatp.com,{{{固定出口}}}
