@@ -1,5 +1,10 @@
 # TikTok 分流 · Stash 与 Shadowrocket
 
+TikTok routing rules for Stash and Shadowrocket, with configurable outbound policy and a local Stash override generator.
+
+**快速入口 / Quick links：** [Stash 生成器下载](https://github.com/qjw951215-collab/shadowrocket-tiktok/releases/tag/stash-v1.0.1) · [Shadowrocket 模块](https://raw.githubusercontent.com/qjw951215-collab/shadowrocket-tiktok/main/TikTok.srmodule)
+
+
 ## Stash 下载与订阅
 
 | 适用场景 | 下载入口 |
@@ -65,3 +70,10 @@ PROXY 使用当前代理，无需固定节点名。规则无法转换不受支�
 [GitHub Actions](https://github.com/qjw951215-collab/shadowrocket-tiktok/actions/workflows/update.yml) 每天北京时间 03:17 计划检查上游，实际执行时间可能延后。校验通过后同步更新 TikTok.list、TikTok.srmodule、TikTok.sgmodule 和 TikTok.conf。下载失败、核心域名缺失、格式异常或规则数量降幅超过 20% 时保留上一版，次日重试。连续 40 天没有提交时会记录一次校验成功的空提交，降低公开仓库因长期无活动而停用定时任务的风险。
 
 仅导入本地文件不会自动同步。
+
+
+## 支持与反馈 / Support
+
+如果项目对你有帮助，欢迎在仓库右上角点击 ⭐ Star，方便之后找到更新。If this project helps, consider starring it. [反馈问题 / Issues](https://github.com/qjw951215-collab/shadowrocket-tiktok/issues) 时请不要附上账号、密码或私有订阅地址。
+
+**相关项目 / Related projects：** [Shadowrocket-Stash-AdBlock](https://github.com/qjw951215-collab/Shadowrocket-Stash-AdBlock) · [Stash-Cards](https://github.com/qjw951215-collab/Stash-Cards)
