@@ -1,5 +1,7 @@
 # TikTok 分流 · Stash 与 Shadowrocket
 
+[项目与订阅总目录](https://github.com/qjw951215-collab/OpenClash-Loon-Rules#项目与订阅总目录) / 单项规则 · TikTok
+
 TikTok routing rules for Stash and Shadowrocket, with configurable outbound policy and a local Stash override generator.
 
 **快速入口 / Quick links：** [Stash 生成器下载](https://github.com/qjw951215-collab/shadowrocket-tiktok/releases/tag/stash-v1.0.1) · [Shadowrocket 模块](https://raw.githubusercontent.com/qjw951215-collab/shadowrocket-tiktok/main/TikTok.srmodule)
