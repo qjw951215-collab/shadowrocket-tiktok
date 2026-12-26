@@ -69,7 +69,7 @@ PROXY 使用当前代理，无需固定节点名。规则无法转换不受支�
 
 ## 自动更新
 
-[GitHub Actions](https://github.com/qjw951215-collab/shadowrocket-tiktok/actions/workflows/update.yml) 每天北京时间 03:17 计划检查上游，实际执行时间可能延后。校验通过后同步更新 TikTok.list、TikTok.srmodule、TikTok.sgmodule 和 TikTok.conf。下载失败、核心域名缺失、格式异常或规则数量降幅超过 20% 时保留上一版，次日重试。连续 40 天没有提交时会记录一次校验成功的空提交，降低公开仓库因长期无活动而停用定时任务的风险。
+[GitHub Actions](https://github.com/qjw951215-collab/shadowrocket-tiktok/actions/workflows/update.yml) 每 4 小时计划检查上游（北京时间 00:37、04:37、08:37、12:37、16:37、20:37），实际执行时间可能延后。校验通过后同步更新 TikTok.list、TikTok.srmodule、TikTok.sgmodule 和 TikTok.conf。下载失败、核心域名缺失、格式异常或规则数量降幅超过 20% 时保留上一版，下次计划运行时重试。连续 40 天没有提交时会记录一次校验成功的空提交，降低公开仓库因长期无活动而停用定时任务的风险。
 
 仅导入本地文件不会自动同步。
 
